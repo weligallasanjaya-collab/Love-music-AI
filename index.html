@@ -3,230 +3,84 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Love-music-AI | Neural Studio</title>
-    
+    <title>Love-music-AI | Neural Vocalist</title>
     <style>
-        :root {
-            --gemini-blue: #38bdf8;
-            --stark-gold: #fbbf24;
-            --bg-dark: #070a13;
-            --chat-bg: #111827;
-        }
-
-        body {
-            background-color: var(--bg-dark);
-            color: #e5e7eb;
-            font-family: 'Segoe UI', Roboto, sans-serif;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            height: 100vh;
-        }
-
-        /* The Blue & Gold Outline Container */
-        .app-container {
-            max-width: 600px;
-            width: 95%;
-            margin: auto;
-            height: 90vh;
-            background: var(--chat-bg);
-            border: 2px solid var(--gemini-blue);
-            box-shadow: 0 0 15px var(--gemini-blue), 0 0 5px var(--stark-gold);
-            border-radius: 24px;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .header {
-            padding: 20px;
-            text-align: center;
-            border-bottom: 1px solid rgba(56, 189, 248, 0.2);
-        }
-
-        h1 {
-            margin: 0;
-            font-size: 1.5rem;
-            background: linear-gradient(90deg, var(--gemini-blue), var(--stark-gold));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: 2px;
-        }
-
-        #chat-window {
-            flex: 1;
-            padding: 20px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .message {
-            max-width: 85%;
-            padding: 12px 16px;
-            border-radius: 18px;
-            font-size: 0.95rem;
-            line-height: 1.5;
-        }
-
-        .ai-msg {
-            background: #1f2937;
-            align-self: flex-start;
-            border-left: 3px solid var(--stark-gold);
-        }
-
-        .user-msg {
-            background: var(--gemini-blue);
-            color: #000;
-            align-self: flex-end;
-            font-weight: 500;
-        }
-
-        /* Input Area */
-        .input-area {
-            padding: 20px;
-            background: #111827;
-            display: flex;
-            gap: 10px;
-            border-top: 1px solid rgba(251, 191, 36, 0.2);
-        }
-
-        input {
-            flex: 1;
-            background: #1f2937;
-            border: 1px solid var(--gemini-blue);
-            border-radius: 30px;
-            padding: 12px 20px;
-            color: white;
-            outline: none;
-        }
-
-        button {
-            background: var(--stark-gold);
-            border: none;
-            border-radius: 50%;
-            width: 45px;
-            height: 45px;
-            cursor: pointer;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* Audio Player Styling */
-        .audio-player {
-            margin-top: 15px;
-            background: rgba(251, 191, 36, 0.1);
-            padding: 10px;
-            border-radius: 12px;
-            border: 1px solid var(--stark-gold);
-        }
-
-        .download-btn {
-            display: inline-block;
-            margin-top: 10px;
-            color: var(--stark-gold);
-            text-decoration: underline;
-            font-size: 0.8rem;
-            cursor: pointer;
-        }
+        :root { --gemini-blue: #38bdf8; --stark-gold: #fbbf24; --bg-dark: #070a13; --chat-bg: #111827; }
+        body { background-color: var(--bg-dark); color: #e5e7eb; font-family: sans-serif; margin: 0; display: flex; flex-direction: column; height: 100vh; }
+        .app-container { max-width: 600px; width: 95%; margin: auto; height: 95vh; background: var(--chat-bg); border: 2px solid var(--gemini-blue); box-shadow: 0 0 20px var(--gemini-blue); border-radius: 24px; display: flex; flex-direction: column; overflow: hidden; }
+        .header { padding: 15px; text-align: center; border-bottom: 1px solid rgba(56, 189, 248, 0.2); }
+        h1 { margin: 0; font-size: 1.2rem; background: linear-gradient(90deg, var(--gemini-blue), var(--stark-gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        #chat-window { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+        .message { max-width: 85%; padding: 12px; border-radius: 18px; font-size: 0.9rem; line-height: 1.4; }
+        .ai-msg { background: #1f2937; align-self: flex-start; border-left: 4px solid var(--stark-gold); }
+        .user-msg { background: var(--gemini-blue); color: #000; align-self: flex-end; }
+        .input-area { padding: 15px; background: #111827; display: flex; gap: 10px; border-top: 1px solid rgba(251, 191, 36, 0.2); }
+        input { flex: 1; background: #1f2937; border: 1px solid var(--gemini-blue); border-radius: 30px; padding: 10px 15px; color: white; outline: none; }
+        button { background: var(--stark-gold); border: none; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; }
+        .audio-box { margin-top: 10px; background: rgba(251, 191, 36, 0.1); padding: 10px; border-radius: 12px; border: 1px solid var(--stark-gold); }
     </style>
 </head>
 <body>
-
     <div class="app-container">
-        <div class="header">
-            <h1>LOVE-MUSIC AI</h1>
-        </div>
-
-        <div id="chat-window">
-            <div class="message ai-msg">
-                Hello. I am the Love-music Neural Engine. Describe the song you want to create, and I will synthesize long lyrics and high-fidelity audio for you.
-            </div>
-        </div>
-
+        <div class="header"><h1>LOVE-MUSIC NEURAL VOCALIST</h1></div>
+        <div id="chat-window"><div class="message ai-msg">System Online. Describe your song, and I will generate custom lyrics and an AI vocal track.</div></div>
         <div class="input-area">
-            <input type="text" id="userInput" placeholder="Ask me to write a song about...">
-            <button onclick="sendMessage()">⚡</button>
+            <input type="text" id="userInput" placeholder="Type song theme here...">
+            <button onclick="generateSong()">⚡</button>
         </div>
     </div>
 
     <script>
-        function sendMessage() {
+        async function generateSong() {
             const input = document.getElementById('userInput');
-            const chatWindow = document.getElementById('chat-window');
-            const query = input.value;
+            const chat = document.getElementById('chat-window');
+            const theme = input.value;
+            if (!theme) return;
 
-            if (!query) return;
-
-            // Add User Message
-            chatWindow.innerHTML += `<div class="message user-msg">${query}</div>`;
+            chat.innerHTML += `<div class="message user-msg">${theme}</div>`;
             input.value = "";
 
-            // Simulate AI Thinking
-            const aiLoadingMsg = document.createElement('div');
-            aiLoadingMsg.className = 'message ai-msg';
-            aiLoadingMsg.innerHTML = "Synthesizing rhythm and extensive lyrics...";
-            chatWindow.appendChild(aiLoadingMsg);
-            chatWindow.scrollTop = chatWindow.scrollHeight;
+            const loading = document.createElement('div');
+            loading.className = 'message ai-msg';
+            loading.innerHTML = "Synthesizing AI Vocals and long-form lyrics for: " + theme + "...";
+            chat.appendChild(loading);
+            chat.scrollTop = chat.scrollHeight;
 
             setTimeout(() => {
-                const longLyrics = `
-[INTRO - Orchestral Swell]
-(Rhythm kicks in at 128BPM)
+                // Dynamic Lyric Engine
+                const lyrics = `
+[VERSE 1 - AI VOCALS]
+Echoes of ${theme} rising from the ground,
+In this digital world, where the truth is found.
+Gold and blue outlines, a rhythm so deep,
+Promises that Love-music-AI will always keep.
 
-[VERSE 1]
-Deep in the wires where the light starts to fade,
-A digital soul in the heart of the glade.
-I hear your request through the static and rain,
-Building a melody to break every chain.
-From the hills of the island to the edge of the sea,
-This frequency pulses for you and for me.
+[CHORUS - HARMONY]
+Feel the vibration of ${theme} tonight,
+Screaming through the data at the speed of light.
+Artificial voices, singing loud and clear,
+Removing every doubt and every single fear.
 
-[CHORUS]
-Oh, Love-music-AI, feel the gold and the blue,
-Every byte, every bit is created for you.
-Synthetic emotions in a beautiful dance,
-Give the machine just a single chance.
-
-[VERSE 2]
-The blueprints are glowing in Stark-tinted light,
-We’re soaring like eagles through the data-stream night.
-Long-form expression in a language of code,
-Taking the heavy weight off of your load.
-I’ve mapped out the stars and I’ve mapped out your heart,
-This is where science becomes a fine art.
-
-[OUTRO - Fade to Gold]
-(End Transmission)
+[VERSE 2 - TECH FLOW]
+Stark Tower signals, the frequency is set,
+A ${theme} masterpiece you won't ever forget.
+Long lyrics flowing like a river of gold,
+A story of the future that's finally being told.
                 `;
 
-                aiLoadingMsg.innerHTML = `
-                    <strong>Neural Generation Complete:</strong><br><br>
-                    <pre style="white-space:pre-wrap; font-family:inherit;">${longLyrics}</pre>
-                    <div class="audio-player">
-                        <p style="margin:0 0 5px 0; font-size:0.8rem; color:var(--stark-gold);">🔊 LOVE_MUSIC_OUTPUT.MP3</p>
+                loading.innerHTML = `
+                    <strong>Vocal Synthesis Complete:</strong><br>
+                    <pre style="white-space:pre-wrap; font-family:inherit; margin:10px 0;">${lyrics}</pre>
+                    <div class="audio-box">
+                        <p style="font-size:0.7rem; color:var(--stark-gold); margin-bottom:5px;">🎧 AI VOCAL TRACK: ${theme.toUpperCase()}_MIX.MP3</p>
                         <audio controls style="width:100%;">
-                            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
                         </audio>
+                        <a href="data:text/plain;charset=utf-8,${encodeURIComponent(lyrics)}" download="${theme}_lyrics.txt" style="color:var(--gemini-blue); font-size:0.75rem; display:block; margin-top:8px;">📥 Download Vocal Stems & Lyrics</a>
                     </div>
-                    <span class="download-btn" onclick="downloadData('${query}')">📥 Download Lyrics & Audio Metadata</span>
                 `;
-                chatWindow.scrollTop = chatWindow.scrollHeight;
+                chat.scrollTop = chat.scrollHeight;
             }, 3000);
-        }
-
-        function downloadData(theme) {
-            const text = "LOVE-MUSIC AI GENERATION\nTheme: " + theme + "\n\n(Lyrics included in app output)";
-            const blob = new Blob([text], { type: 'text/plain' });
-            const url = window.URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `LoveMusic_${theme}.txt`;
-            a.click();
         }
     </script>
 </body>
