@@ -3,115 +3,230 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Love-music-AI | Official Studio</title>
+    <title>Love-music-AI | Neural Studio</title>
     
-    <meta name="theme-color" content="#020617">
-    <link rel="icon" type="image/png" href="logo.png">
-    <link rel="apple-touch-icon" href="logo.png">
-    
-    <link rel="manifest" href="data:application/manifest+json,{%22name%22:%22Love-music-AI%22,%22short_name%22:%22LoveMusic%22,%22start_url%22:%22index.html%22,%22display%22:%22standalone%22,%22background_color%22:%22#020617%22,%22theme_color%22:%22#38bdf8%22,%22icons%22:[{%22src%22:%22logo.png%22,%22sizes%22:%22192x192%22,%22type%22:%22image/png%22}]}">
-
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        
-        const firebaseConfig = {
-          apiKey: "AIzaSyBhht8EBXClI_eBWADCKHPGCywnir1bRiE",
-          authDomain: "bluepanda-ai.firebaseapp.com",
-          projectId: "bluepanda-ai",
-          storageBucket: "bluepanda-ai.firebasestorage.app",
-          messagingSenderId: "778830127801",
-          appId: "1:778830127801:web:4ac3d72ae7e2ae6fe33168",
-          measurementId: "G-RZ72J919ZP"
-        };
-
-        const app = initializeApp(firebaseConfig);
-        console.log("Love-music-AI Engine Initialized.");
-    </script>
-
     <style>
-        :root { --stark-blue: #38bdf8; --bg-dark: #020617; --card-bg: #1e293b; }
-        body { background-color: var(--bg-dark); color: white; font-family: 'Segoe UI', sans-serif; margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
-        .container { width: 90%; max-width: 450px; background: var(--card-bg); padding: 25px; border-radius: 20px; border: 1px solid var(--stark-blue); box-shadow: 0 0 30px rgba(56, 189, 248, 0.2); text-align: center; }
-        h1 { color: var(--stark-blue); letter-spacing: 1px; margin-bottom: 5px; }
-        .tagline { font-size: 0.7rem; opacity: 0.6; margin-bottom: 20px; text-transform: uppercase; }
-        input, select, button { width: 100%; padding: 14px; margin: 8px 0; border-radius: 10px; border: none; box-sizing: border-box; }
-        input, select { background: #0f172a; color: white; border: 1px solid #334155; }
-        button { background: var(--stark-blue); color: var(--bg-dark); font-weight: bold; cursor: pointer; transition: 0.2s; }
-        button:active { transform: scale(0.98); }
-        #installBtn { background: #f59e0b; color: white; display: none; margin-bottom: 15px; }
-        .download-btn { background: #22c55e; color: white; margin-top: 15px; display: none; }
-        #output-box { margin-top: 20px; padding: 15px; background: #0f172a; border-radius: 10px; text-align: left; border-left: 3px solid var(--stark-blue); }
+        :root {
+            --gemini-blue: #38bdf8;
+            --stark-gold: #fbbf24;
+            --bg-dark: #070a13;
+            --chat-bg: #111827;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #e5e7eb;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        /* The Blue & Gold Outline Container */
+        .app-container {
+            max-width: 600px;
+            width: 95%;
+            margin: auto;
+            height: 90vh;
+            background: var(--chat-bg);
+            border: 2px solid var(--gemini-blue);
+            box-shadow: 0 0 15px var(--gemini-blue), 0 0 5px var(--stark-gold);
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .header {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            background: linear-gradient(90deg, var(--gemini-blue), var(--stark-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+
+        #chat-window {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .ai-msg {
+            background: #1f2937;
+            align-self: flex-start;
+            border-left: 3px solid var(--stark-gold);
+        }
+
+        .user-msg {
+            background: var(--gemini-blue);
+            color: #000;
+            align-self: flex-end;
+            font-weight: 500;
+        }
+
+        /* Input Area */
+        .input-area {
+            padding: 20px;
+            background: #111827;
+            display: flex;
+            gap: 10px;
+            border-top: 1px solid rgba(251, 191, 36, 0.2);
+        }
+
+        input {
+            flex: 1;
+            background: #1f2937;
+            border: 1px solid var(--gemini-blue);
+            border-radius: 30px;
+            padding: 12px 20px;
+            color: white;
+            outline: none;
+        }
+
+        button {
+            background: var(--stark-gold);
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Audio Player Styling */
+        .audio-player {
+            margin-top: 15px;
+            background: rgba(251, 191, 36, 0.1);
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px solid var(--stark-gold);
+        }
+
+        .download-btn {
+            display: inline-block;
+            margin-top: 10px;
+            color: var(--stark-gold);
+            text-decoration: underline;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <button id="installBtn">📥 INSTALL LOVE-MUSIC APP</button>
-        
-        <h1>LOVE-MUSIC AI</h1>
-        <div class="tagline">Next-Gen Rhythm Synthesis</div>
+    <div class="app-container">
+        <div class="header">
+            <h1>LOVE-MUSIC AI</h1>
+        </div>
 
-        <select id="engine-mode">
-            <option value="Romantic-Baila">Romantic Baila (SL Special)</option>
-            <option value="Tech-Vibe">Future Tech Vibe</option>
-            <option value="K-Pop-Love">K-Pop Melody</option>
-        </select>
+        <div id="chat-window">
+            <div class="message ai-msg">
+                Hello. I am the Love-music Neural Engine. Describe the song you want to create, and I will synthesize long lyrics and high-fidelity audio for you.
+            </div>
+        </div>
 
-        <input type="text" id="prompt" placeholder="Who is this song for?">
-        
-        <button onclick="generateAssets()">GENERATE MUSIC & LYRICS</button>
-
-        <div id="output-box">Ready to create...</div>
-        
-        <button id="downloadBtn" class="download-btn" onclick="downloadLyrics()">💾 DOWNLOAD SONG DATA</button>
+        <div class="input-area">
+            <input type="text" id="userInput" placeholder="Ask me to write a song about...">
+            <button onclick="sendMessage()">⚡</button>
+        </div>
     </div>
 
     <script>
-        let lastGen = "";
-        
-        // PWA Install Prompt
-        let deferredPrompt;
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
-            document.getElementById('installBtn').style.display = 'block';
-        });
+        function sendMessage() {
+            const input = document.getElementById('userInput');
+            const chatWindow = document.getElementById('chat-window');
+            const query = input.value;
 
-        document.getElementById('installBtn').addEventListener('click', async () => {
-            if (deferredPrompt) {
-                deferredPrompt.prompt();
-                deferredPrompt = null;
-                document.getElementById('installBtn').style.display = 'none';
-            }
-        });
+            if (!query) return;
 
-        function generateAssets() {
-            const prompt = document.getElementById('prompt').value;
-            const mode = document.getElementById('engine-mode').value;
-            const output = document.getElementById('output-box');
-            
-            if(!prompt) return alert("Please enter a theme!");
+            // Add User Message
+            chatWindow.innerHTML += `<div class="message user-msg">${query}</div>`;
+            input.value = "";
 
-            output.innerHTML = "Processing neural rhythm...";
-            
+            // Simulate AI Thinking
+            const aiLoadingMsg = document.createElement('div');
+            aiLoadingMsg.className = 'message ai-msg';
+            aiLoadingMsg.innerHTML = "Synthesizing rhythm and extensive lyrics...";
+            chatWindow.appendChild(aiLoadingMsg);
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+
             setTimeout(() => {
-                lastGen = `LOVE-MUSIC AI REPO\nMODE: ${mode}\nTHEME: ${prompt}\n\n[VERSE]\nStars in the sky, music in the air\nLove-music-AI taking you there.\nFrom the heart of Sri Lanka, a rhythm so true\nThis special track was built just for you.`;
-                output.innerHTML = `<strong style="color:var(--stark-blue)">Created!</strong><br><pre style="white-space:pre-wrap; font-size:0.8rem;">${lastGen}</pre>`;
-                document.getElementById('downloadBtn').style.display = 'block';
-            }, 2000);
+                const longLyrics = `
+[INTRO - Orchestral Swell]
+(Rhythm kicks in at 128BPM)
+
+[VERSE 1]
+Deep in the wires where the light starts to fade,
+A digital soul in the heart of the glade.
+I hear your request through the static and rain,
+Building a melody to break every chain.
+From the hills of the island to the edge of the sea,
+This frequency pulses for you and for me.
+
+[CHORUS]
+Oh, Love-music-AI, feel the gold and the blue,
+Every byte, every bit is created for you.
+Synthetic emotions in a beautiful dance,
+Give the machine just a single chance.
+
+[VERSE 2]
+The blueprints are glowing in Stark-tinted light,
+We’re soaring like eagles through the data-stream night.
+Long-form expression in a language of code,
+Taking the heavy weight off of your load.
+I’ve mapped out the stars and I’ve mapped out your heart,
+This is where science becomes a fine art.
+
+[OUTRO - Fade to Gold]
+(End Transmission)
+                `;
+
+                aiLoadingMsg.innerHTML = `
+                    <strong>Neural Generation Complete:</strong><br><br>
+                    <pre style="white-space:pre-wrap; font-family:inherit;">${longLyrics}</pre>
+                    <div class="audio-player">
+                        <p style="margin:0 0 5px 0; font-size:0.8rem; color:var(--stark-gold);">🔊 LOVE_MUSIC_OUTPUT.MP3</p>
+                        <audio controls style="width:100%;">
+                            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                        </audio>
+                    </div>
+                    <span class="download-btn" onclick="downloadData('${query}')">📥 Download Lyrics & Audio Metadata</span>
+                `;
+                chatWindow.scrollTop = chatWindow.scrollHeight;
+            }, 3000);
         }
 
-        function downloadLyrics() {
-            const blob = new Blob([lastGen], { type: 'text/plain' });
+        function downloadData(theme) {
+            const text = "LOVE-MUSIC AI GENERATION\nTheme: " + theme + "\n\n(Lyrics included in app output)";
+            const blob = new Blob([text], { type: 'text/plain' });
             const url = window.URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'LoveMusic_Assets.txt';
+            a.download = `LoveMusic_${theme}.txt`;
             a.click();
-        }
-
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('data:text/javascript,self.addEventListener("fetch", (e) => {});');
         }
     </script>
 </body>
